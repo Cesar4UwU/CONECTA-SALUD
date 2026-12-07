@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar Cita | Conecta Salud</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+</head>
+<body>
+    <div class="app-contenedor">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <button class="btn-toggle-sidebar" id="btnToggleSidebar" title="Expandir / Contraer menú">☰</button>
+                <span class="logo-texto">Conecta Salud</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-item"><span class="nav-icono">ℹ️</span><span class="nav-texto">Info</span></a>
+                <a href="reservar.html" class="nav-item activo"><span class="nav-icono">🩺</span><span class="nav-texto">Reservar</span></a>
+                <a href="calendario.html" class="nav-item"><span class="nav-icono">📅</span><span class="nav-texto">Calendario</span></a>
+                <a href="soporte.html" class="nav-item"><span class="nav-icono">🎧</span><span class="nav-texto">Soporte</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="perfil-usuario">
+                    <div class="avatar-usuario">👤</div>
+                    <div class="datos-usuario">
+                        <strong>Carlos Mendoza</strong>
+                        <small>Paciente</small>
+                    </div>
+                </div>
+                <button class="btn-cerrar-sesion" id="btnCerrarSesion"><span class="nav-icono">🚪</span><span class="nav-texto">Cerrar sesión</span></button>
+            </div>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="encabezado-bienvenida">
+                <h1>Reservar Cita Médica</h1>
+                <p class="subtitulo">Filtra por sede, especialidad o médico. Conoce el costo y horario antes de confirmar.</p>
+            </header>
+
+            <!-- Visualización de estado (Número de pasos) -->
+            <div class="barra-pasos" aria-label="Progreso de reserva">
+                <div class="paso activo" id="indicadorPaso1"><span>1</span> Filtrar y Elegir</div>
+                <div class="linea-paso"></div>
+                <div class="paso" id="indicadorPaso2"><span>2</span> Confirmar Datos</div>
+                <div class="linea-paso"></div>
+                <div class="paso" id="indicadorPaso3"><span>3</span> Comprobante</div>
+            </div>
+
+            <!-- Paso 1: Categorización y Etiquetado Claro -->
+            <section id="vistaPaso1" class="seccion-bloque">
+                <div class="panel-filtros">
+                    <div class="campo-filtro">
+                        <label for="filtroSede">Sede</label>
+                        <select id="filtroSede">
+                            <option value="todas">Todas las sedes</option>
+                            <option value="Callao">Sede Callao</option>
+                            <option value="SMP">Sede SMP</option>
+                        </select>
+                    </div>
+                    <div class="campo-filtro">
+                        <label for="filtroEspecialidad">Especialidad</label>
+                        <select id="filtroEspecialidad">
+                            <option value="todas">Todas las especialidades</option>
+                            <option value="Medicina General">Medicina General</option>
+                            <option value="Cardiología">Cardiología</option>
+                            <option value="Nutrición">Nutrición y Bienestar</option>
+                            <option value="Pediatría">Pediatría</option>
+                        </select>
+                    </div>
+                    <div class="campo-filtro">
+                        <label for="filtroDoctor">Doctor(a)</label>
+                        <input type="text" id="filtroDoctor" placeholder="Buscar por nombre...">
+                    </div>
+                </div>
+
+                <div class="grid-citas-disponibles" id="contenedorCitasDisponibles">
+                    <!-- Se llena dinámicamente desde JS/app.js -->
+                </div>
+            </section>
+
+            <!-- Paso 2: Prevención de errores (Revisión antes de confirmar) -->
+            <section id="vistaPaso2" class="seccion-bloque oculto">
+                <div class="tarjeta-confirmacion">
+                    <h2>Confirma los detalles de tu cita</h2>
+                    <div id="resumenSeleccion" class="caja-acento"></div>
+                    <div class="campo-filtro" style="margin-top: 1rem;">
+                        <label for="pacienteCita">¿Para quién es la cita?</label>
+                        <select id="pacienteCita">
+                            <option value="Carlos Mendoza (Titular)">Carlos Mendoza (Titular)</option>
+                            <option value="Lucía Mendoza (Familiar)">Lucía Mendoza (Familiar)</option>
+                        </select>
+                    </div>
+                    <div class="acciones-pasos">
+                        <button type="button" class="btn-secundario" id="btnVolverPaso1">← Cambiar horario</button>
+                        <button type="button" class="btn-primario" id="btnConfirmarReserva">Confirmar Reserva</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Paso 3: Certeza de finalización -->
+            <section id="vistaPaso3" class="seccion-bloque oculto">
+                <div class="tarjeta-exito">
+                    <div class="icono-exito">✅</div>
+                    <h2>¡Cita reservada con éxito!</h2>
+                    <p>Tu operación ha finalizado correctamente. Ya puedes visualizarla o modificarla en tu calendario.</p>
+                    <div id="detalleComprobante" class="caja-acento"></div>
+                    <div class="acciones-pasos">
+                        <a href="calendario.html" class="btn-primario">Ir a mi Calendario</a>
+                        <button type="button" class="btn-secundario" id="btnNuevaReserva">Reservar otra cita</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Controles Flotantes -->
+    <div class="controles-flotantes">
+        <button class="btn-flotante" id="btnAbrirAsistente" title="Asistente Virtual">🤖 <span class="etiqueta-flotante">Asistente Virtual</span></button>
+        <button class="btn-flotante btn-tema" id="btnCambiarTema" title="Tema claro / oscuro">☀️</button>
+    </div>
+
+    <!-- Modal Asistente -->
+    <div class="modal-overlay" id="modalAsistente" aria-hidden="true">
+        <div class="modal-asistente" role="dialog">
+            <div class="modal-header">
+                <h3>🤖 Asistente Virtual Conecta Salud</h3>
+                <button class="btn-cerrar-modal" id="btnCerrarAsistente">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="pasoDniAsistente">
+                    <p class="texto-ayuda">Ingresa tu <strong>DNI (8 dígitos)</strong> para consultar tus citas o dudas:</p>
+                    <form id="formDniAsistente" class="form-inline">
+                        <input type="text" id="inputDniAsistente" maxlength="8" pattern="\d{8}" placeholder="Ej. 74859612" required>
+                        <button type="submit" class="btn-primario">Validar DNI</button>
+                    </form>
+                </div>
+                <div id="pasoChatAsistente" class="oculto">
+                    <div class="historial-chat" id="historialChat">
+                        <div class="mensaje-ia">¡Hola! DNI validado. ¿En qué te ayudo hoy?</div>
+                    </div>
+                    <div class="preguntas-rapidas">
+                        <button type="button" class="chip-pregunta" data-pregunta="citas">📋 Citas pendientes</button>
+                        <button type="button" class="chip-pregunta" data-pregunta="ubicacion">📍 Ubicación sedes</button>
+                    </div>
+                    <form id="formChatAsistente" class="form-chat">
+                        <input type="text" id="inputMensajeChat" placeholder="Escribe tu consulta..." required>
+                        <button type="submit" class="btn-primario">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JS/app.js"></script>
+</body>
+</html>
