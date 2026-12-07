@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Salud | Bienestar Ciudadano</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body>
+    <div class="app-contenedor">
+        <!-- Barra Lateral (30% Secundario - Azul #272757) -->
+        <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+            <div class="sidebar-top">
+                <button class="btn-toggle-sidebar" id="btnToggleSidebar" aria-label="Colapsar menú" title="Expandir / Contraer menú">
+                    ☰
+                </button>
+                <span class="logo-texto">Conecta Salud</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item activo">
+                    <span class="nav-icono">ℹ️</span>
+                    <span class="nav-texto">Info</span>
+                </a>
+                <a href="PÁGINAS/reservar.html" class="nav-item">
+                    <span class="nav-icono">🩺</span>
+                    <span class="nav-texto">Reservar</span>
+                </a>
+                <a href="PÁGINAS/calendario.html" class="nav-item">
+                    <span class="nav-icono">📅</span>
+                    <span class="nav-texto">Calendario</span>
+                </a>
+                <a href="PÁGINAS/soporte.html" class="nav-item">
+                    <span class="nav-icono">🎧</span>
+                    <span class="nav-texto">Soporte</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="perfil-usuario">
+                    <div class="avatar-usuario" aria-hidden="true">👤</div>
+                    <div class="datos-usuario">
+                        <strong id="nombreUsuarioSidebar">Carlos Mendoza</strong>
+                        <small>Paciente</small>
+                    </div>
+                </div>
+                <button class="btn-cerrar-sesion" id="btnCerrarSesion">
+                    <span class="nav-icono">🚪</span>
+                    <span class="nav-texto">Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal (60% Dominante - Blanco Marfil #FFFFE3) -->
+        <main class="contenido-principal">
+            <header class="encabezado-bienvenida">
+                <h1>Bienvenido, <span id="saludoUsuario">Carlos</span></h1>
+                <p class="subtitulo">Gestiona tus citas médicas, revisa nuestras sedes y accede a programas de bienestar en un solo lugar.</p>
+            </header>
+
+            <!-- Sección: Nuestras Sedes -->
+            <section class="seccion-bloque" aria-labelledby="titulo-sedes">
+                <h2 id="titulo-sedes" class="titulo-seccion">Nuestras sedes</h2>
+                <div class="grid-sedes">
+                    <article class="tarjeta-sede">
+                        <div class="contenedor-img-sede">
+                            <!-- Reemplaza la ruta con tu imagen en RECURSOS/sede-callao.jpg -->
+                            <img src="RECURSOS/sede-callao.jpg" alt="Fachada de Sede Callao" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="placeholder-img">IMG - Sede Callao</div>
+                        </div>
+                        <div class="info-sede">
+                            <h3>Sede Callao</h3>
+                            <p><strong>Dirección:</strong> Av. Sáenz Peña 450, Callao</p>
+                            <p><strong>Horario:</strong> Lun - Sáb | 7:00 a.m. - 8:00 p.m.</p>
+                            <span class="etiqueta-disponibilidad">Atención general y especialidades</span>
+                            <a href="PÁGINAS/reservar.html?sede=Callao" class="btn-primario">Reservar en Callao</a>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-sede">
+                        <div class="contenedor-img-sede">
+                            <!-- Reemplaza la ruta con tu imagen en RECURSOS/sede-smp.jpg -->
+                            <img src="RECURSOS/sede-smp.jpg" alt="Fachada de Sede San Martín de Porres" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="placeholder-img">IMG - Sede SMP</div>
+                        </div>
+                        <div class="info-sede">
+                            <h3>Sede SMP</h3>
+                            <p><strong>Dirección:</strong> Av. Habich 320, San Martín de Porres</p>
+                            <p><strong>Horario:</strong> Lun - Sáb | 7:30 a.m. - 8:30 p.m.</p>
+                            <span class="etiqueta-disponibilidad">Laboratorio, preventivo y consultas</span>
+                            <a href="PÁGINAS/reservar.html?sede=SMP" class="btn-primario">Reservar en SMP</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Sección: Nosotros Somos -->
+            <section class="seccion-bloque" aria-labelledby="titulo-nosotros">
+                <h2 id="titulo-nosotros" class="titulo-seccion">Nosotros Somos</h2>
+                <div class="tarjeta-nosotros">
+                    <div class="bloque-texto">
+                        <h3>Presentación</h3>
+                        <p><strong>Conecta Salud</strong> es una plataforma digital creada para acompañarte antes, durante y después de cada atención médica, eliminando filas innecesarias y centralizando tu información de salud de manera clara y accesible.</p>
+                    </div>
+                    <div class="grid-mision-vision">
+                        <div class="caja-acento">
+                            <h4>Propósito</h4>
+                            <p>Brindar una experiencia de salud oportuna, transparente y sencilla para que puedas organizar tus citas y las de tu familia sin complicaciones técnicas.</p>
+                        </div>
+                        <div class="caja-acento">
+                            <h4>Visión</h4>
+                            <p>Ser el referente digital en bienestar ciudadano, conectando a las personas con servicios médicos confiables y prevención continua.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Controles Flotantes (Asistente Virtual + Tema Claro/Oscuro) -->
+    <div class="controles-flotantes">
+        <button class="btn-flotante" id="btnAbrirAsistente" aria-label="Abrir Asistente Virtual" title="Asistente Virtual">
+            🤖 <span class="etiqueta-flotante">Asistente Virtual</span>
+        </button>
+        <button class="btn-flotante btn-tema" id="btnCambiarTema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+            ☀️
+        </button>
+    </div>
+
+    <!-- Modal del Asistente Virtual (Human-AI Interaction con control por DNI) -->
+    <div class="modal-overlay" id="modalAsistente" aria-hidden="true">
+        <div class="modal-asistente" role="dialog" aria-labelledby="titulo-asistente">
+            <div class="modal-header">
+                <h3 id="titulo-asistente">🤖 Asistente Virtual Conecta Salud</h3>
+                <button class="btn-cerrar-modal" id="btnCerrarAsistente" aria-label="Cerrar asistente">✕</button>
+            </div>
+            <div class="modal-body" id="cuerpoAsistente">
+                <!-- Paso 1: Control de usuario mediante DNI -->
+                <div id="pasoDniAsistente">
+                    <p class="texto-ayuda">Para proteger tu privacidad y darte información exacta, ingresa tu número de <strong>DNI (8 dígitos)</strong>:</p>
+                    <form id="formDniAsistente" class="form-inline">
+                        <input type="text" id="inputDniAsistente" maxlength="8" pattern="\d{8}" placeholder="Ej. 74859612" required>
+                        <button type="submit" class="btn-primario">Validar DNI</button>
+                    </form>
+                    <small class="nota-privacidad">Solo usamos tu DNI para consultar tus citas vigentes en esta sesión.</small>
+                </div>
+
+                <!-- Paso 2: Consultas puntuales -->
+                <div id="pasoChatAsistente" class="oculto">
+                    <div class="historial-chat" id="historialChat">
+                        <div class="mensaje-ia">¡Hola! DNI validado correctamente. ¿Qué consulta puntual deseas realizar hoy?</div>
+                    </div>
+                    <div class="preguntas-rapidas">
+                        <button type="button" class="chip-pregunta" data-pregunta="citas">📋 Ver mis citas pendientes</button>
+                        <button type="button" class="chip-pregunta" data-pregunta="ubicacion">📍 Ubicación de sedes</button>
+                        <button type="button" class="chip-pregunta" data-pregunta="reprogramar">🔄 ¿Cómo modifico una cita?</button>
+                    </div>
+                    <form id="formChatAsistente" class="form-chat">
+                        <input type="text" id="inputMensajeChat" placeholder="Escribe tu duda puntual..." required>
+                        <button type="submit" class="btn-primario">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/app.js"></script>
+</body>
+</html>
