@@ -1,0 +1,762 @@
+/* =========================================================
+   REGLA DE COLORES 60-30-10 - CONECTA SALUD
+   - 60% Dominante: Blanco Marfil (#FFFFE3)
+   - 30% Secundario: Azul Confianza (#272757)
+   - 10% Acento: Crema Cálido (#FFFDD0)
+   ========================================================= */
+:root {
+    --color-dominante: #FFFFE3;      /* 60% */
+    --color-secundario: #272757;     /* 30% */
+    --color-acento: #FFFDD0;         /* 10% */
+
+    --texto-principal: #272757;
+    --texto-suave: #4a4a7a;
+    --texto-sobre-azul: #FFFFE3;
+    --borde-suave: rgba(39, 39, 87, 0.2);
+    --sombra-tarjeta: 0 6px 18px rgba(39, 39, 87, 0.08);
+    --fondo-tarjeta: #ffffff;
+}
+
+/* Tema Oscuro (Activado desde el botón flotante sol/luna del boceto) */
+[data-tema="oscuro"] {
+    --color-dominante: #161630;
+    --color-secundario: #272757;
+    --color-acento: #34346e;
+
+    --texto-principal: #FFFFE3;
+    --texto-suave: #FFFDD0;
+    --texto-sobre-azul: #FFFFE3;
+    --borde-suave: rgba(255, 253, 208, 0.25);
+    --sombra-tarjeta: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --fondo-tarjeta: #1f1f42;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--color-dominante);
+    color: var(--texto-principal);
+    line-height: 1.5;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================================
+   LAYOUT PRINCIPAL Y BARRA LATERAL (30% SECUNDARIO)
+   ========================================================= */
+.app-contenedor {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background-color: var(--color-secundario);
+    color: var(--texto-sobre-azul);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem 0.9rem;
+    transition: width 0.25s ease;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar.colapsado {
+    width: 78px;
+}
+
+.sidebar.colapsado .logo-texto,
+.sidebar.colapsado .nav-texto,
+.sidebar.colapsado .datos-usuario {
+    display: none;
+}
+
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 253, 208, 0.2);
+}
+
+.btn-toggle-sidebar {
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+    border: none;
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.logo-texto {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--color-acento);
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+    flex-grow: 1;
+}
+
+/* Elementos grandes y fáciles de tocar incluso en movimiento */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    color: var(--texto-sobre-azul);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 253, 208, 0.15);
+}
+
+/* 10% Acento aplicado al botón activo */
+.nav-item.activo {
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+}
+
+.sidebar-bottom {
+    border-top: 1px solid rgba(255, 253, 208, 0.2);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar-usuario {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.datos-usuario {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+
+.datos-usuario small {
+    color: var(--color-acento);
+}
+
+.btn-cerrar-sesion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: transparent;
+    color: var(--color-acento);
+    border: 1.5px solid var(--color-acento);
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cerrar-sesion:hover {
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL (60% DOMINANTE - BLANCO MARFIL)
+   ========================================================= */
+.contenido-principal {
+    flex-grow: 1;
+    padding: 2rem 2.5rem 6rem 2.5rem;
+    max-width: 1200px;
+}
+
+.encabezado-bienvenida {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--borde-suave);
+}
+
+.encabezado-bienvenida h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.subtitulo {
+    color: var(--texto-suave);
+    margin-top: 0.35rem;
+    font-size: 1.02rem;
+}
+
+.seccion-bloque {
+    margin-bottom: 2.25rem;
+}
+
+.titulo-seccion {
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    padding-left: 0.75rem;
+    border-left: 5px solid var(--color-secundario);
+}
+
+/* =========================================================
+   TARJETAS DE SEDES (BOCETO: SEDE CALLAO Y SEDE SMP)
+   ========================================================= */
+.grid-sedes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-sede {
+    background-color: var(--fondo-tarjeta);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor-img-sede {
+    width: 100%;
+    height: 170px;
+    background-color: var(--color-acento);
+    border-bottom: 1.5px solid var(--borde-suave);
+    position: relative;
+}
+
+.contenedor-img-sede img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder-img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--color-secundario);
+    background-color: var(--color-acento);
+    font-size: 1.1rem;
+}
+
+.info-sede {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.etiqueta-disponibilidad {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--borde-suave);
+    width: fit-content;
+    margin: 0.25rem 0 0.6rem 0;
+}
+
+/* =========================================================
+   SECCIÓN NOSOTROS SOMOS
+   ========================================================= */
+.tarjeta-nosotros {
+    background-color: var(--fondo-tarjeta);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.grid-mision-vision {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.caja-acento {
+    background-color: var(--color-acento);
+    color: var(--texto-principal);
+    padding: 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde-suave);
+}
+
+.caja-acento h4 {
+    margin-bottom: 0.4rem;
+    font-size: 1.05rem;
+}
+
+/* =========================================================
+   BOTONES Y FORMULARIOS ACCESIBLES
+   ========================================================= */
+.btn-primario {
+    display: inline-block;
+    background-color: var(--color-secundario);
+    color: var(--color-dominante);
+    border: 2px solid var(--color-secundario);
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primario:hover {
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+}
+
+.btn-secundario {
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+    border: 1.5px solid var(--color-secundario);
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================================================
+   RESERVA DE CITAS, FILTROS Y BARRA DE ESTADO
+   ========================================================= */
+.barra-pasos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--fondo-tarjeta);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde-suave);
+    margin-bottom: 1.75rem;
+}
+
+.paso {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    opacity: 0.55;
+}
+
+.paso.activo {
+    opacity: 1;
+}
+
+.paso span {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-secundario);
+    color: var(--color-acento);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.linea-paso {
+    flex-grow: 1;
+    height: 2px;
+    background-color: var(--borde-suave);
+    margin: 0 0.75rem;
+}
+
+.panel-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    background-color: var(--color-acento);
+    padding: 1.2rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde-suave);
+    margin-bottom: 1.5rem;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.campo-filtro label {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.campo-filtro select,
+.campo-filtro input,
+.campo-filtro textarea {
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--color-secundario);
+    background-color: #ffffff;
+    color: #272757;
+    font-size: 0.98rem;
+}
+
+.grid-citas-disponibles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+}
+
+.tarjeta-opcion-cita {
+    background-color: var(--fondo-tarjeta);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.8rem;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.badge-costo {
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--borde-suave);
+    font-size: 0.9rem;
+}
+
+.acciones-pasos {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.tarjeta-confirmacion,
+.tarjeta-exito {
+    background-color: var(--fondo-tarjeta);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 14px;
+    padding: 1.75rem;
+}
+
+.icono-exito {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================================
+   CALENDARIO Y SOPORTE
+   ========================================================= */
+.tabs-calendario {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-secundario);
+    background-color: var(--fondo-tarjeta);
+    color: var(--texto-principal);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-btn.activo {
+    background-color: var(--color-secundario);
+    color: var(--color-acento);
+}
+
+.lista-citas-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.item-cita-guardada {
+    background-color: var(--fondo-tarjeta);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.item-faq {
+    background-color: var(--fondo-tarjeta);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.item-faq summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.item-faq p {
+    margin-top: 0.65rem;
+}
+
+.mensaje-exito-inline {
+    margin-top: 0.85rem;
+    padding: 0.75rem;
+    background-color: var(--color-acento);
+    color: var(--color-secundario);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   CONTROLES FLOTANTES (BOCETO: ASISTENTE VIRTUAL + TEMA)
+   ========================================================= */
+.controles-flotantes {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    z-index: 200;
+}
+
+.btn-flotante {
+    background-color: var(--color-secundario);
+    color: var(--color-acento);
+    border: 2px solid var(--color-acento);
+    border-radius: 50px;
+    padding: 0.75rem 1.15rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s;
+}
+
+.btn-flotante:hover {
+    transform: scale(1.04);
+}
+
+.btn-tema {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.35rem;
+}
+
+/* =========================================================
+   MODAL ASISTENTE VIRTUAL (HUMAN-AI INTERACTION)
+   ========================================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(39, 39, 87, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 300;
+}
+
+.modal-overlay.abierto {
+    display: flex;
+}
+
+.modal-asistente {
+    background-color: var(--color-dominante);
+    color: var(--texto-principal);
+    border: 2px solid var(--color-secundario);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+    background-color: var(--color-secundario);
+    color: var(--color-acento);
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-cerrar-modal {
+    background: none;
+    border: none;
+    color: var(--color-acento);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 1.25rem;
+}
+
+.form-inline,
+.form-chat {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.form-inline input,
+.form-chat input {
+    flex-grow: 1;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--color-secundario);
+    font-size: 0.95rem;
+}
+
+.nota-privacidad {
+    display: block;
+    margin-top: 0.6rem;
+    color: var(--texto-suave);
+}
+
+.historial-chat {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 0.85rem;
+    max-height: 210px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.mensaje-ia {
+    background-color: var(--color-acento);
+    color: #272757;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    align-self: flex-start;
+}
+
+.mensaje-usuario {
+    background-color: var(--color-secundario);
+    color: var(--color-dominante);
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    align-self: flex-end;
+}
+
+.preguntas-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+}
+
+.chip-pregunta {
+    background-color: var(--color-acento);
+    color: #272757;
+    border: 1px solid var(--color-secundario);
+    border-radius: 20px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* =========================================================
+   RESPONSIVE MÓVIL (USO EN DESPLAZAMIENTO)
+   ========================================================= */
+@media (max-width: 768px) {
+    .app-contenedor {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 0.85rem;
+    }
+
+    .sidebar.colapsado {
+        width: 100%;
+    }
+
+    .nav-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        margin-top: 0.75rem;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .contenido-principal {
+        padding: 1.25rem 1rem 6rem 1rem;
+    }
+
+    .etiqueta-flotante {
+        display: none;
+    }
+}
